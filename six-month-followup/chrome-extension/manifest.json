@@ -1,0 +1,19 @@
+{
+  "manifest_version": 3,
+  "name": "Shop-Ware 6-Month Follow-Up Button (starter)",
+  "short_name": "6-Mo Follow-Up",
+  "version": "0.1.0",
+  "description": "Starter code: adds buttons to Shop-Ware's Customers page that run the two exports and open your own follow-up Google Sheet.",
+  "permissions": ["storage"],
+  "host_permissions": ["https://*.shop-ware.com/*"],
+  "action": { "default_title": "Open my 6-month follow-up Sheet" },
+  "options_page": "options.html",
+  "background": { "service_worker": "background.js" },
+  "content_scripts": [
+    {
+      "matches": ["https://*.shop-ware.com/*"],
+      "js": ["content.js"],
+      "run_at": "document_idle"
+    }
+  ]
+}

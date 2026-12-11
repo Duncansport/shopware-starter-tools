@@ -1,0 +1,9 @@
+# Never commit customer exports or packaged builds
+*.csv
+*.xlsx
+*.zip
+*.crx
+*.pem
+.DS_Store
+Thumbs.db
+node_modules/

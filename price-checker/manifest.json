@@ -1,0 +1,22 @@
+{
+  "manifest_version": 3,
+  "name": "Shop-Ware Price Checker (starter)",
+  "short_name": "Price Checker",
+  "version": "0.1.0",
+  "description": "Starter code: adds a Check Prices box to the Shop-Ware part form, looks the part up on your supplier sites and fills in the one you pick.",
+  "permissions": ["scripting"],
+  "host_permissions": [
+    "https://*.shop-ware.com/*",
+    "https://*.fcpeuro.com/*"
+  ],
+  "background": {
+    "service_worker": "background.js"
+  },
+  "content_scripts": [
+    {
+      "matches": ["https://*.shop-ware.com/*"],
+      "js": ["content.js"],
+      "run_at": "document_idle"
+    }
+  ]
+}

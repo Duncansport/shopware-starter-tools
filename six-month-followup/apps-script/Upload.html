@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <base target="_top">
+    <style>
+      body { font: 14px Arial, sans-serif; margin: 12px; color: #1f2937; }
+      p { margin: 0 0 10px; line-height: 1.4; }
+      button { margin-top: 12px; padding: 8px 14px; font-size: 14px; cursor: pointer; }
+      #log { margin-top: 12px; white-space: pre-wrap; font-size: 13px; color: #374151; }
+    </style>
+  </head>
+  <body>
+    <p>In Shop-Ware, go to <b>Customers</b> &gt; <b>Export</b> and download
+      <b>Unfulfilled Recommendations</b> (required) and <b>Customer Information</b> (optional,
+      it helps spot customers who've been back). Then pick both files here.</p>
+    <input type="file" id="files" accept=".csv,text/csv" multiple>
+    <br>
+    <button id="go">Upload and build call list</button>
+    <div id="log"></div>
+
+    <script>
+      const log = (msg) => { document.getElementById('log').textContent += msg + '\n'; };
+      const run = (fn, ...args) => new Promise((resolve, reject) =>
+        google.script.run.withSuccessHandler(resolve).withFailureHandler(reject)[fn](...args));
+      const readText = (file) => new Promise((resolve, reject) => {
+        const reader = new FileReader();
+        reader.onload = () => resolve(reader.result);
+        reader.onerror = () => reject(reader.error);
+        reader.readAsText(file);
+      });
+
+      document.getElementById('go').addEventListener('click', async () => {
+        const files = Array.from(document.getElementById('files').files);
+        if (!files.length) return log('Pick at least one CSV file first.');
+        document.getElementById('go').disabled = true;
+        try {
+          for (const file of files) {
+            log(`Uploading ${file.name}...`);
+            log(await run('importCsv', file.name, await readText(file)));
+          }
+          log('Building the call list...');
+          log(await run('buildCallListFromDialog'));
+          log('Done. You can close this window.');
+        } catch (err) {
+          log('Something went wrong: ' + (err && err.message ? err.message : err));
+        }
+        document.getElementById('go').disabled = false;
+      });
+    </script>
+  </body>
+</html>
